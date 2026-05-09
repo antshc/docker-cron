@@ -1,2 +1,2 @@
-*/5 * * * * cd /app && python worker.py >> /proc/1/fd/1 2>> /proc/1/fd/2
+*/1 * * * *  cd /app && /usr/local/bin/python3 worker.py >> /proc/1/fd/1 2>> /proc/1/fd/2
 
