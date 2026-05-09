@@ -14,7 +14,8 @@ Run a Python worker on a cron schedule inside a Docker container, with automatic
 ├── compose.yaml      # single worker service, restart: always
 ├── worker.cron       # crontab file installed inside the image
 ├── worker.py         # your Python script (replace with real logic)
-└── requirements.txt  # Python dependencies
+├── requirements.txt  # Python dependencies
+└── logs/             # mounted volume — worker.log written here
 ```
 
 ---
@@ -23,8 +24,19 @@ Run a Python worker on a cron schedule inside a Docker container, with automatic
 
 ```bash
 docker compose up --build -d
-docker compose logs -f
 ```
+
+---
+
+## Logs
+
+Each cron execution appends a timestamped line to `./logs/worker.log` on the host:
+
+```bash
+tail -f logs/worker.log
+```
+
+The `logs/` directory is created automatically by Docker on first run.
 
 ---
 
@@ -58,7 +70,7 @@ loginctl enable-linger "$USER"
 
 ```bash
 systemctl --user status docker-cron
-docker compose logs -f
+tail -f logs/worker.log
 ```
 
 ---

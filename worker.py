@@ -1,3 +1,9 @@
 import datetime
+import os
 
-print(f"worker ran at {datetime.datetime.now().isoformat()}", flush=True)
+LOG_FILE = "/app/logs/worker.log"
+
+os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
+
+with open(LOG_FILE, "a") as f:
+    f.write(f"{datetime.datetime.now().isoformat()} worker ran\n")

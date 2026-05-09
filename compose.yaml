@@ -2,3 +2,5 @@ services:
   worker:
     build: .
     restart: always
+    volumes:
+      - ./logs:/app/logs
